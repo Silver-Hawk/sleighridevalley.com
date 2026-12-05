@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sleigh Ride Valley | Cosy sledding party game for 1-4 players</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grab a sled, grab a friend and go! A cosy sledding party for 1-4 players on one screen: 30+ maps, over 200 things to ride, sled races and a secret ride on every map. Made for families.">
+<link rel="canonical" href="https://sleighridevalley.com/">
+<link rel="alternate" hreflang="en" href="https://sleighridevalley.com/">
+<link rel="alternate" hreflang="da" href="https://sleighridevalley.com/da/">
+<link rel="alternate" hreflang="x-default" href="https://sleighridevalley.com/">
+<meta property="og:site_name" content="Sleigh Ride Valley">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sleighridevalley.com/">
+<meta property="og:title" content="Sleigh Ride Valley, a cosy sledding party game for 1-4 players">
+<meta property="og:description" content="A cosy, chaotic sledding party for 1-4 players on one screen. Made for families and young kids.">
+<meta property="og:image" content="https://sleighridevalley.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SleighRideGame">
+<meta name="theme-color" content="#6ea8f0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/titan-one.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoGame", "name": "Sleigh Ride Valley",
+ "url": "https://sleighridevalley.com/", "image": "https://sleighridevalley.com/img/og.jpg",
+ "description": "A cosy, chaotic sledding party for 1-4 players on one screen.",
+ "genre": ["Party", "Racing", "Family"], "gamePlatform": ["PC", "Steam Deck"],
+ "playMode": ["MultiPlayer", "CoOp", "SinglePlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4},
+ "inLanguage": ["en", "da"],
+ "sameAs": ["https://www.youtube.com/@SleighRideValley", "https://www.tiktok.com/@sleighridevalley", "https://www.instagram.com/sleighridevalley/", "https://bsky.app/profile/sleighridevalley.com", "https://x.com/SleighRideGame"],
+ "trailer": {"@type": "VideoObject", "name": "Sleigh Ride Valley - Official Trailer",
+  "description": "Three minutes in the valley: 30+ maps, over 200 things to ride, sled races and a lot of friendly crashing.",
+  "thumbnailUrl": "https://sleighridevalley.com/img/videos/PWWupNPQa2s.jpg", "uploadDate": "2026-12-02T12:00:00+01:00", "duration": "PT3M3S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/PWWupNPQa2s", "contentUrl": "https://www.youtube.com/watch?v=PWWupNPQa2s"},
+ "publisher": {"@type": "Organization", "name": "Robana Games", "url": "https://robanagames.com"},
+ "author": {"@type": "Organization", "name": "Robana Games", "url": "https://robanagames.com"}}
+</script>
+<link rel="stylesheet" href="assets/site.css?v=2f00bf37">
+</head>
+<body>
+
+<header class="hero">
+	<picture>
+		<source type="image/webp" media="(max-width: 760px)" srcset="img/keyart-tall-1200.webp">
+		<source type="image/webp" media="(max-width: 1500px)" srcset="img/keyart-wide-1440.webp">
+		<source type="image/webp" srcset="img/keyart-wide-2560.webp">
+		<source media="(max-width: 760px)" srcset="img/keyart-tall-1200.jpg">
+		<source media="(max-width: 1500px)" srcset="img/keyart-wide-1440.jpg">
+		<img src="img/keyart-wide-2560.jpg" fetchpriority="high" alt="A kid in a red jumper cheers on a wooden sled, with a bear on a snow tube, a fox, a penguin and a bunny sledding past a snowy village and gondola.">
+	</picture>
+	<canvas id="snow" aria-hidden="true"></canvas>
+	<div class="wrap topbar">
+		<a class="studio" href="https://robanagames.com"><img src="img/robana-tiles.svg" width="83" height="26" alt="Robana Games"></a>
+		<nav aria-label="Sections">
+			<a href="#trailer" class="keep">Trailer</a>
+			<a href="#features">Features</a>
+			<a href="#characters">Characters</a>
+			<a href="#mountains">Maps</a>
+			<a href="videos/">Videos</a>
+			<a href="press/" class="keep">Press</a>
+		<a href="da/" class="keep lang-pill" data-lang-link lang="da" hreflang="da">Dansk</a></nav>
+	</div>
+	<div class="wrap hero-body">
+		<h1><img class="hero-logo" src="img/logo-1200.png" srcset="img/logo-600.webp 600w, img/logo-1200.webp 1200w" sizes="(max-width: 760px) 86vw, 560px" width="1200" height="581" alt="Sleigh Ride Valley, a cosy sledding party game for 1-4 players"></h1>
+		<p class="tagline">Grab a sled. Grab a friend. Go!</p>
+		<div class="hero-cta">
+			<span class="btn" role="note" aria-label="Coming soon to Steam">
+				<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.04l5.35 2.21a2.8 2.8 0 0 1 1.6-.5l2.38-3.45v-.05a3.77 3.77 0 1 1 3.77 3.77h-.09l-3.4 2.43a2.83 2.83 0 0 1-5.62.43L2.3 14.4A10 10 0 1 0 12 2Zm-4.7 15.17-1.23-.51a2.13 2.13 0 1 0 1.17-2.91l1.27.53a1.57 1.57 0 1 1-1.2 2.9Zm9.73-7.88a2.51 2.51 0 1 0-2.51 2.51 2.51 2.51 0 0 0 2.5-2.51Zm-4.4 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.89-1.89Z"/></svg>
+				Steam <span class="soon">Coming soon</span>
+			</span>
+			<button class="btn ghost" type="button" data-trailer>
+				<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+				Watch the trailer
+			</button>
+		</div>
+		<p class="hero-meta"><span>1-4 players, one screen</span><span>30+ maps</span><span>Sled races</span><span>Steam Deck</span></p>
+	</div>
+	<svg class="drift" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 30 220 40 320 64 S520 112 660 84 S900 18 1040 46 S1300 104 1440 60 V130 H0 Z"/></svg>
+</header>
+
+<main>
+	<section class="band" aria-labelledby="pitch-h">
+		<div class="wrap pitch">
+			<div>
+				<span class="eyebrow">A party game for the whole family</span>
+				<h2 id="pitch-h">Zoom down. Crash into each other. <em>Do it all again.</em></h2>
+				<p class="lede">Sleigh Ride Valley is a cosy, chaotic sledding party for up to four players on one screen. Little kids play right next to grown-ups, and the characters talk you through it in English or Danish.</p>
+			</div>
+			<dl class="numbers">
+				<div><dt>players on one screen, split four ways</dt><dd>1-4</dd></div>
+				<div><dt>maps, from a castle in the clouds to a tiny round moon</dt><dd>30+</dd></div>
+				<div><dt>things to ride, from sofas on skis to dinosaurs</dt><dd>200+</dd></div>
+				<div><dt>buddies to play as, from foxes to grandparents</dt><dd>22</dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<div class="ticker" aria-label="Some of the things you can ride">
+		<div class="ticker-track">
+			<ul>
+				<li><img src="img/rides/sled.png" alt="" width="128" height="128" loading="lazy">Wooden sled</li><li><img src="img/rides/tube.png" alt="" width="128" height="128" loading="lazy">Snow tube</li><li><img src="img/rides/sofa.png" alt="" width="128" height="128" loading="lazy">Sofa on skis</li><li><img src="img/rides/duck.png" alt="" width="128" height="128" loading="lazy">Giant rubber duck</li><li><img src="img/rides/bathtub.png" alt="" width="128" height="128" loading="lazy">Bathtub</li><li><img src="img/rides/log.png" alt="" width="128" height="128" loading="lazy">Felled log</li><li><img src="img/rides/tractor.png" alt="" width="128" height="128" loading="lazy"><img src="img/rides/wagon.png" alt="" width="128" height="128" loading="lazy">Tractor + hay wagon</li><li><img src="img/rides/train.png" alt="" width="128" height="128" loading="lazy">Steam train</li><li><img src="img/rides/seaplane.png" alt="" width="128" height="128" loading="lazy">Seaplane</li><li><img src="img/rides/kart.png" alt="" width="128" height="128" loading="lazy">Go-kart</li><li><img src="img/rides/monster-truck.png" alt="" width="128" height="128" loading="lazy">Monster truck</li><li><img src="img/rides/biplane.png" alt="" width="128" height="128" loading="lazy">Biplane</li><li><img src="img/rides/speedboat.png" alt="" width="128" height="128" loading="lazy">Speedboat</li><li><img src="img/rides/bobsled.png" alt="" width="128" height="128" loading="lazy">Bobsled</li><li><img src="img/rides/dinosaur.png" alt="" width="128" height="128" loading="lazy">Friendly dinosaur</li>
+			</ul>
+			<ul aria-hidden="true">
+				<li><img src="img/rides/sled.png" alt="" width="128" height="128" loading="lazy">Wooden sled</li><li><img src="img/rides/tube.png" alt="" width="128" height="128" loading="lazy">Snow tube</li><li><img src="img/rides/sofa.png" alt="" width="128" height="128" loading="lazy">Sofa on skis</li><li><img src="img/rides/duck.png" alt="" width="128" height="128" loading="lazy">Giant rubber duck</li><li><img src="img/rides/bathtub.png" alt="" width="128" height="128" loading="lazy">Bathtub</li><li><img src="img/rides/log.png" alt="" width="128" height="128" loading="lazy">Felled log</li><li><img src="img/rides/tractor.png" alt="" width="128" height="128" loading="lazy"><img src="img/rides/wagon.png" alt="" width="128" height="128" loading="lazy">Tractor + hay wagon</li><li><img src="img/rides/train.png" alt="" width="128" height="128" loading="lazy">Steam train</li><li><img src="img/rides/seaplane.png" alt="" width="128" height="128" loading="lazy">Seaplane</li><li><img src="img/rides/kart.png" alt="" width="128" height="128" loading="lazy">Go-kart</li><li><img src="img/rides/monster-truck.png" alt="" width="128" height="128" loading="lazy">Monster truck</li><li><img src="img/rides/biplane.png" alt="" width="128" height="128" loading="lazy">Biplane</li><li><img src="img/rides/speedboat.png" alt="" width="128" height="128" loading="lazy">Speedboat</li><li><img src="img/rides/bobsled.png" alt="" width="128" height="128" loading="lazy">Bobsled</li><li><img src="img/rides/dinosaur.png" alt="" width="128" height="128" loading="lazy">Friendly dinosaur</li>
+			</ul>
+		</div>
+	</div>
+	<p class="ticker-cap wrap">If it has a seat, you can ride it.</p>
+
+	<section class="band" id="trailer" aria-labelledby="film-h">
+		<div class="wrap">
+			<div class="film">
+				<video id="loop" src="video/loop.mp4" poster="video/loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gameplay: bathtubs and sofas racing down the valley, wobbly bikes and a very long downhill run"></video>
+				<div class="film-ui">
+					<div>
+						<h2 id="film-h">See it in motion</h2>
+						<p>Real gameplay, straight from the game.</p>
+					</div>
+					<button class="btn" type="button" data-trailer>
+						<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+						Play trailer with sound
+					</button>
+				</div>
+			</div>
+			<p class="watch-links">
+				<a class="btn yt" href="https://youtu.be/PWWupNPQa2s" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.6v6.8l5.8-3.4z" style="fill: var(--sweater)"/></svg>Watch the trailer on YouTube</a>
+				<a class="btn ghost" href="videos/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h8v6H3zM13 5h8v6h-8zM3 13h8v6H3zM13 13h8v6h-8z"/></svg>All videos</a>
+			</p>
+		</div>
+	</section>
+
+	<section class="band" id="features" aria-label="Features" style="padding-top: 0">
+		<div class="wrap">
+			<article class="feature">
+				<figure class="shot" style="margin:0"><img src="img/shots/split4.webp" loading="lazy" width="1600" height="900" alt="Four-way split screen, each player sledding the valley."></figure>
+				<div>
+					<span class="eyebrow">Couch co-op</span>
+					<h3>Four friends, one TV</h3>
+					<p>Plug in up to four controllers and everyone gets their own screen. Drop in or out any time. Play online with your Steam friends too.</p>
+					<ul>
+						<li>1-4 player split-screen</li>
+						<li>Online co-op, friends-only lobbies</li>
+						<li>Plays great on Steam Deck, docked to a TV</li>
+					</ul>
+				</div>
+			</article>
+
+			<article class="feature flip">
+				<figure class="shot" style="margin:0"><img src="img/shots/lost-lands.webp" loading="lazy" width="1600" height="900" alt="A player riding a big brown dinosaur across green hills."></figure>
+				<div>
+					<span class="eyebrow">Over 200 rides</span>
+					<h3>Sleds, tractors, planes and dinosaurs</h3>
+					<p>Sleds and snow tubes, of course. Then a sofa on skis, a steam train, a seaplane, a go-kart and a friendly dinosaur. Hook rides together and tow your friends behind you.</p>
+				</div>
+			</article>
+
+			<article class="feature">
+				<figure class="shot" style="margin:0"><img src="img/shots/sled-race.webp" loading="lazy" width="1600" height="900" alt="Eight buddies on racing sleds set off from the start arch, with the village behind them."></figure>
+				<div>
+					<span class="eyebrow">Races</span>
+					<h3>Ready, set, sled!</h3>
+					<p>Step up to a start gate and the race is on: sled races and time trials down the mountains.</p>
+					<ul>
+						<li>Points, a podium and silly awards at the end</li>
+						<li>Only a few of you? Friendly computer buddies join in</li>
+					</ul>
+				</div>
+			</article>
+
+			<div class="extras">
+				<div><h4>Dress up</h4><p>Hats, glasses, coats, backpacks and shoes, in your own colours.</p></div>
+				<div><h4>Build a snowman</h4><p>Roll three big snowballs and stack them up.</p></div>
+				<div><h4>Grab a friend</h4><p>Hold hands, drag your friends along and watch big crashes again in slow motion.</p></div>
+				<div><h4>Secret rides</h4><p>Every map hides stars to find and one secret ride.</p></div>
+				<div><h4>Photo stands</h4><p>Line up together and snap a silly team photo for your photo book.</p></div>
+				<div><h4>Parent mode</h4><p>A grown-up sets what each child may do: slower speed, steering help, no pranks.</p></div>
+				<div><h4>A profile for everyone</h4><p>Every family member can have their own profile.</p></div>
+				<div><h4>English and Danish</h4><p>The characters talk to you in English or Danish.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="characters" aria-labelledby="cast-h" style="padding-top: 0">
+		<div class="wrap">
+			<div class="head">
+				<div>
+					<span class="eyebrow">Friends in the valley</span>
+					<h2 id="cast-h">Meet the characters</h2>
+				</div>
+				<p>Ten friendly guides live on the maps. Walk up and say hello: they talk to you in English or Danish, give you little jobs and cheer when you do them. And there are 22 buddies to play as.</p>
+			</div>
+			<div class="film cast-film">
+				<video src="video/characters.mp4" poster="video/characters-poster.jpg" controls playsinline preload="none" aria-label="Meet the characters: each guide says hello"></video>
+			</div>
+			<p class="cast-tip">Tap a friend to hear them say hello.</p>
+			<ul class="cast" id="cast" aria-label="The guides">
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/arnold-hello.mp4" data-full="video/cast/arnold-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/arnold.jpg" src="video/cast/arnold.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Arnold</b>
+						<span class="role">Village host</span>
+					</button>
+					<p class="bio" hidden>Everything is “Wunderbar!” Loves cocoa and bad puns, and says he is the best hider in the valley.</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/ingrid-hello.mp4" data-full="video/cast/ingrid-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/ingrid.jpg" src="video/cast/ingrid.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Ingrid</b>
+						<span class="role">Stunt coach</span>
+					</button>
+					<p class="bio" hidden>Strict about neat landings, and secretly very proud of you. “Again!”</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/bjorn-hello.mp4" data-full="video/cast/bjorn-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/bjorn.jpg" src="video/cast/bjorn.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Bjørn</b>
+						<span class="role">Cannon keeper</span>
+					</button>
+					<p class="bio" hidden>A sleepy, gentle giant who loves snacks, bowling and naps. Mostly snacks.</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/mimi-hello.mp4" data-full="video/cast/mimi-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/mimi.jpg" src="video/cast/mimi.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Mimi</b>
+						<span class="role">Candy queen</span>
+					</button>
+					<p class="bio" hidden>Sugar-powered and very fast. Loves sweets, animals and everything that goes zoom.</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/mei-hello.mp4" data-full="video/cast/mei-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/mei.jpg" src="video/cast/mei.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Mei</b>
+						<span class="role">Lantern keeper</span>
+					</button>
+					<p class="bio" hidden>Calm and never in a hurry. Loves tea, quiet snow and glowing lanterns.</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/rico-hello.mp4" data-full="video/cast/rico-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/rico.jpg" src="video/cast/rico.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Rico</b>
+						<span class="role">Treasure hunter</span>
+					</button>
+					<p class="bio" hidden>Whispers about anything shiny, and is terrible at keeping the loot a secret.</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/nimbus-hello.mp4" data-full="video/cast/nimbus-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/nimbus.jpg" src="video/cast/nimbus.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Professor Nimbus</b>
+						<span class="role">Inventor of ramps</span>
+					</button>
+					<p class="bio" hidden>Built every ramp in the valley. Is never quite sure if they work.</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/gunnar-hello.mp4" data-full="video/cast/gunnar-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/gunnar.jpg" src="video/cast/gunnar.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Grandpa Birger</b>
+						<span class="role">Campfire storyteller</span>
+					</button>
+					<p class="bio" hidden>Tells tall tales by the fire and thinks every child is a hero.</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/marianne-hello.mp4" data-full="video/cast/marianne-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/marianne.jpg" src="video/cast/marianne.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Grandma Marianne</b>
+						<span class="role">Cinnamon bun baker</span>
+					</button>
+					<p class="bio" hidden>Knits mittens for everyone and always has a bun in her apron pocket.</p>
+				</li>
+				<li>
+					<button class="cast-card" type="button" data-hello="video/cast/steen-hello.mp4" data-full="video/cast/steen-hello.jpg">
+						<span class="face"><video muted loop playsinline preload="none" poster="img/cast/steen.jpg" src="video/cast/steen.mp4" width="480" height="480" aria-hidden="true"></video></span>
+						<b>Grandad Steen</b>
+						<span class="role">Woodwork and maths teacher</span>
+					</button>
+					<p class="bio" hidden>Loves to count, measure and build, and has a maths joke for everything.</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="band mountains" id="mountains" aria-labelledby="mtn-h">
+		<div class="wrap">
+			<div class="head">
+				<div>
+					<span class="eyebrow">30+ maps</span>
+					<h2 id="mtn-h">Find stars, open new maps</h2>
+				</div>
+				<p>Start in the valley with its gondolas and cocoa stands. Every star you find takes you further: to rainbow slides in the clouds, a giant pinball table, a toy house or all the way round a tiny moon.</p>
+			</div>
+			<div class="gallery" id="gallery">
+				<button class="big" type="button" data-full="img/shots/caribbean-boat.jpg"><img src="img/shots/caribbean-boat.webp" loading="lazy" alt=""><span>Caribbean Cays</span></button>
+				<button type="button" data-full="img/shots/big-jump.jpg"><img src="img/shots/big-jump-640.webp" loading="lazy" alt=""><span>Big air at Stunt Park</span></button>
+				<button type="button" data-full="img/shots/karts.jpg"><img src="img/shots/karts-640.webp" loading="lazy" alt=""><span>Snowflake Raceway</span></button>
+				<button type="button" data-full="img/shots/monster-truck.jpg"><img src="img/shots/monster-truck-640.webp" loading="lazy" alt=""><span>Monster Truck Mayhem</span></button>
+				<button type="button" data-full="img/shots/little-moon.jpg"><img src="img/shots/little-moon-640.webp" loading="lazy" alt=""><span>Little Moon</span></button>
+				<button type="button" data-full="img/shots/dress-up.jpg"><img src="img/shots/dress-up-640.webp" loading="lazy" alt=""><span>Dress up</span></button>
+				<button type="button" data-full="img/shots/split4.jpg"><img src="img/shots/split4-640.webp" loading="lazy" alt=""><span>Four-player split screen</span></button>
+				<button class="big" type="button" data-full="img/shots/cloud-castle.jpg"><img src="img/shots/cloud-castle.webp" loading="lazy" alt=""><span>Biplanes over Cloud Castle</span></button>
+				<button type="button" data-full="img/shots/lost-lands.jpg"><img src="img/shots/lost-lands-640.webp" loading="lazy" alt=""><span>The Lost Lands</span></button>
+				<button type="button" data-full="img/shots/sled-race.jpg"><img src="img/shots/sled-race-640.webp" loading="lazy" alt=""><span>Sled race in the valley</span></button>
+				<button type="button" data-full="img/shots/pinball-peak.jpg"><img src="img/shots/pinball-peak-640.webp" loading="lazy" alt=""><span>Pinball Peak</span></button>
+				<button type="button" data-full="img/shots/toy-house.jpg"><img src="img/shots/toy-house-640.webp" loading="lazy" alt=""><span>Toy House</span></button>
+				<button type="button" data-full="img/shots/santas-workshop.jpg"><img src="img/shots/santas-workshop-640.webp" loading="lazy" alt=""><span>Santa's Workshop</span></button>
+				<button type="button" data-full="img/shots/bobsled-run.jpg"><img src="img/shots/bobsled-run-640.webp" loading="lazy" alt=""><span>Bobsled Run</span></button>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="follow" aria-labelledby="follow-h">
+		<div class="wrap">
+			<div class="head"><div><span class="eyebrow">Follow the game</span><h2 id="follow-h" style="font-size: var(--s-3)">Clips, news and the release date</h2></div></div>
+			<ul class="follow">
+				<li><a href="https://www.youtube.com/@SleighRideValley" rel="me noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span><b>YouTube</b>@SleighRideValley</span></a></li>
+				<li><a href="https://www.tiktok.com/@sleighridevalley" rel="me noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span><b>TikTok</b>@sleighridevalley</span></a></li>
+				<li><a href="https://www.instagram.com/sleighridevalley/" rel="me noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span><b>Instagram</b>@sleighridevalley</span></a></li>
+				<li><a href="https://bsky.app/profile/sleighridevalley.com" rel="me noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg><span><b>Bluesky</b>sleighridevalley.com</span></a></li>
+				<li><a href="https://x.com/SleighRideGame" rel="me noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span><b>X</b>@SleighRideGame</span></a></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="band press" id="press" aria-labelledby="press-h">
+		<div class="wrap press-grid">
+			<div>
+				<span class="eyebrow">Press</span>
+				<h2 id="press-h">Writing about the game?</h2>
+				<p>The press kit has the fact sheet, ready-to-paste descriptions, logo, key art, screenshots and the trailer. All free to use in coverage. Review keys come closer to launch.</p>
+				<div class="press-actions">
+					<a class="btn" href="press/">Open the press kit</a>
+					<span class="mail"><span id="mail">press@robanagames.com</span><button type="button" id="copy">Copy</button></span>
+				</div>
+			</div>
+			<dl class="facts">
+				<dt>Developer</dt><dd>Robana Games</dd>
+				<dt>Release</dt><dd>To be announced</dd>
+				<dt>Platforms</dt><dd>PC (Windows, Linux) on Steam, Steam Deck</dd>
+				<dt>Players</dt><dd>1-4 local split-screen, online co-op</dd>
+				<dt>Languages</dt><dd>English, Danish</dd>
+				<dt>Price</dt><dd>To be announced</dd>
+				<dt>Website</dt><dd>sleighridevalley.com</dd>
+			</dl>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>&copy; 2026 Robana Games. Sleigh Ride Valley is a game by <a href="https://robanagames.com">Robana Games</a>.</span>
+		<span><a href="#trailer">Trailer</a> &nbsp;&middot;&nbsp; <a href="videos/">Videos</a> &nbsp;&middot;&nbsp; <a href="press/">Press kit</a> &nbsp;&middot;&nbsp; <a href="privacy/">Privacy</a></span>
+	</div>
+</footer>
+
+<dialog id="trailer-dlg" aria-label="Trailer">
+	<form method="dialog"><button class="x" type="submit">Close &times;</button></form>
+	<video id="trailer-vid" src="video/trailer.mp4" poster="video/trailer-poster.jpg" controls playsinline preload="none"></video>
+</dialog>
+<dialog id="cast-dlg" class="cast-dlg" aria-labelledby="cast-name">
+	<div class="cast-pop">
+		<form method="dialog"><button class="x" type="submit">Close &times;</button></form>
+		<video id="cast-vid" playsinline controls preload="none"></video>
+		<div class="cast-pop-text">
+			<h3 id="cast-name"></h3>
+			<span class="role" id="cast-role"></span>
+			<p id="cast-bio"></p>
+		</div>
+		<div class="cast-pop-nav">
+			<button type="button" class="btn ghost" id="cast-prev">&larr; Previous</button>
+			<button type="button" class="btn" id="cast-next">Next &rarr;</button>
+		</div>
+	</div>
+</dialog>
+<dialog id="shot-dlg" class="shot-dlg" aria-label="Screenshot">
+	<form method="dialog"><button class="x" type="submit">Close &times;</button></form>
+	<figure>
+		<div class="shot-stage">
+			<img id="shot-img" src="" alt="">
+			<button type="button" class="shot-nav prev" id="shot-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+			<button type="button" class="shot-nav next" id="shot-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+		</div>
+		<figcaption><span id="shot-cap"></span> <span class="shot-n" id="shot-n"></span></figcaption>
+	</figure>
+</dialog>
+
+<script>
+(() => {
+	const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	// falling snow over the hero
+	const c = document.getElementById("snow");
+	const g = c.getContext("2d");
+	let flakes = [], w = 0, h = 0, run = !still;
+	function size() {
+		const r = devicePixelRatio || 1;
+		w = c.clientWidth; h = c.clientHeight;
+		c.width = w * r; c.height = h * r; g.setTransform(r, 0, 0, r, 0, 0);
+		const n = Math.round(Math.min(160, w * h / 9000));
+		flakes = Array.from({length: n}, () => ({x: Math.random() * w, y: Math.random() * h, r: .8 + Math.random() * 2.6, s: .3 + Math.random() * .9, p: Math.random() * 6.28}));
+		if (still) draw(0);
+	}
+	function draw(dt) {
+		g.clearRect(0, 0, w, h);
+		g.fillStyle = "rgba(255,255,255,.85)";
+		for (const f of flakes) {
+			f.y += f.s * dt * .06 * (f.r * .5 + .5); f.p += dt * .0012;
+			const x = f.x + Math.sin(f.p) * 12;
+			if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+			g.beginPath(); g.arc(x, f.y, f.r, 0, 6.283); g.fill();
+		}
+	}
+	let last = performance.now();
+	function tick(t) { draw(Math.min(50, t - last)); last = t; if (run) requestAnimationFrame(tick); }
+	size(); addEventListener("resize", size);
+	if (!still) {
+		new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) { last = performance.now(); requestAnimationFrame(tick); } }).observe(c);
+		requestAnimationFrame(tick);
+	}
+	// character loops: play only while on screen
+	const loops = document.querySelectorAll(".cast-card video");
+	if (!still && "IntersectionObserver" in window) {
+		const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), {threshold: .35});
+		loops.forEach(v => io.observe(v));
+	}
+	// character pop-up: the guide's own hello, with sound
+	const cards = [...document.querySelectorAll(".cast-card")];
+	const cd = document.getElementById("cast-dlg"), cv = document.getElementById("cast-vid");
+	let cur = 0;
+	function showCast(i) {
+		cur = (i + cards.length) % cards.length;
+		const b = cards[cur];
+		document.getElementById("cast-name").textContent = b.querySelector("b").textContent;
+		document.getElementById("cast-role").textContent = b.querySelector(".role").textContent;
+		document.getElementById("cast-bio").textContent = b.parentElement.querySelector(".bio").textContent;
+		cv.poster = b.dataset.full; cv.src = b.dataset.hello;
+		if (!cd.open) cd.showModal();
+		cv.play().catch(() => {});
+	}
+	cards.forEach((b, i) => b.addEventListener("click", () => showCast(i)));
+	document.getElementById("cast-prev").addEventListener("click", () => showCast(cur - 1));
+	document.getElementById("cast-next").addEventListener("click", () => showCast(cur + 1));
+	cd.addEventListener("close", () => cv.pause());
+	cd.addEventListener("click", e => { if (e.target === cd) cd.close(); });
+	const loop = document.getElementById("loop");
+	if (still) { loop.removeAttribute("autoplay"); loop.pause(); }
+	else {   // the hero plays its 4 clips in turn (video/loop.mp4, loop-2..4.mp4), round and round
+		const clips = [1, 2, 3, 4].map(n => loop.getAttribute("src").replace(/loop\.mp4$/, n === 1 ? "loop.mp4" : "loop-" + n + ".mp4"));
+		let ci = 0;
+		loop.removeAttribute("loop");
+		loop.addEventListener("ended", () => { ci = (ci + 1) % clips.length; loop.src = clips[ci]; loop.play().catch(() => {}); });
+	}
+
+	// trailer
+	const td = document.getElementById("trailer-dlg"), tv = document.getElementById("trailer-vid");
+	document.querySelectorAll("[data-trailer]").forEach(b => b.addEventListener("click", () => {
+		td.showModal(); tv.currentTime = 0; tv.play().catch(() => {});
+	}));
+	td.addEventListener("close", () => tv.pause());
+	td.addEventListener("click", e => { if (e.target === td) td.close(); });
+
+	// screenshots
+	const sd = document.getElementById("shot-dlg"), si = document.getElementById("shot-img"), sc = document.getElementById("shot-cap");
+	// a small viewer: arrows / arrow keys / swipe go through all of them, round and round
+	const shots = [...document.querySelectorAll("#gallery button")], sn = document.getElementById("shot-n");
+	let sCur = 0;
+	function showShot(i) {
+		sCur = (i + shots.length) % shots.length;
+		const b = shots[sCur], t = b.querySelector("span").textContent;
+		si.src = b.dataset.full; si.alt = t; sc.textContent = t; sn.textContent = (sCur + 1) + " / " + shots.length;
+		for (const d of [-1, 1]) new Image().src = shots[(sCur + d + shots.length) % shots.length].dataset.full;   // (next / previous ready)
+		if (!sd.open) sd.showModal();
+	}
+	shots.forEach((b, i) => b.addEventListener("click", () => showShot(i)));
+	document.getElementById("shot-prev").addEventListener("click", () => showShot(sCur - 1));
+	document.getElementById("shot-next").addEventListener("click", () => showShot(sCur + 1));
+	sd.addEventListener("keydown", e => {
+		if (e.key === "ArrowLeft") { e.preventDefault(); showShot(sCur - 1); }
+		else if (e.key === "ArrowRight") { e.preventDefault(); showShot(sCur + 1); }
+	});
+	let sx = null, sy = 0;
+	si.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+	si.addEventListener("touchend", e => {
+		if (sx === null) return;
+		const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+		if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) showShot(sCur + (dx < 0 ? 1 : -1));
+	});
+	sd.addEventListener("click", e => { if (e.target === sd) sd.close(); });
+
+	// copy email
+	const cb = document.getElementById("copy"), mail = document.getElementById("mail");
+	cb.addEventListener("click", () => {
+		navigator.clipboard.writeText(mail.textContent).then(() => { cb.textContent = "Copied"; setTimeout(() => cb.textContent = "Copy", 1600); })
+			.catch(() => { const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+	});
+})();
+</script>
+<script src="assets/lang.js?v=2f00bf37" defer></script>
+</body>
+</html>
