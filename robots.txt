@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sleighridevalley.com/sitemap.xml

@@ -1,0 +1,7 @@
+Fonts in this folder are licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org/open-font-license-official-text/).
+
+titan-one.woff2  Titan One, Copyright 2011 The Titan One Project Authors (Rodrigo Fuenzalida)
+nunito.woff2     Nunito, Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+
+Both are the Latin subsets served by Google Fonts, self-hosted unchanged.
